@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spring Break Hub</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"></head><body class="ro"><!--A-->
+<style>
+/* VOICE: playful group trip scrapbook, loud but tidy
+   IDEA: a printed trip planner zine with color block tables and stickers
+   PICTURE: flat sunset scene card with a "meet me" sticker, plus live boards below
+   COLOUR and TYPE: off white paper, pink frame, lime, coral, mint, olive, blue; Inter Tight tight headlines, Plex Mono body
+   LAYOUT: framed page, huge section titles over a rule, three column boards that stack on phones */
+:root{color-scheme:light dark;--bg:light-dark(#f6f6f3,#141414);--ink:light-dark(#111,#f2f2ee);--card:light-dark(#fff,#1d1d1d);--mute:light-dark(#555,#aaa);--pink:#f593f0;--lime:#e4ff7c;--mint:#b2d8cc;--coral:#f96553;--olive:#8fa844;--blue:#06aeff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--pink);color:var(--ink);font:15px/1.55 "IBM Plex Mono",ui-monospace,monospace;overflow-x:clip}
+.page{background:var(--bg);margin:clamp(10px,2vw,28px);min-height:100vh;position:relative}
+.band{padding:clamp(24px,4vw,56px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.top .ic{display:flex;gap:8px}
+svg.i{width:22px;height:22px;fill:currentColor;flex:none}
+h1,h2{font-family:"Inter Tight",Helvetica,Arial,sans-serif;font-weight:500;letter-spacing:-.055em;line-height:.95;margin:0}
+h1{font-size:clamp(52px,11vw,150px);text-transform:uppercase;text-align:center;margin:clamp(24px,5vw,56px) 0 10px;text-wrap:balance}
+h2{font-size:clamp(44px,8vw,96px);padding-bottom:14px;border-bottom:2px solid var(--ink);margin-bottom:22px}
+.hint{text-align:center;color:var(--mute);font-size:13px;margin:0 0 8px}
+[contenteditable]{outline:none;border-radius:4px}
+body:not(.ro) [contenteditable]:hover{background:color-mix(in srgb,var(--lime) 40%,transparent)}
+[contenteditable]:focus-visible{box-shadow:0 0 0 2px var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:2px solid var(--ink)}
+.col{border-right:2px solid var(--ink);display:flex;flex-direction:column}
+.col:last-child{border-right:0}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;border-bottom:2px solid var(--ink);color:#111;font:500 clamp(18px,2.2vw,26px)/1.1 "Inter Tight",sans-serif;letter-spacing:-.04em;text-transform:uppercase}
+.bd{padding:18px;flex:1;display:flex;flex-direction:column;gap:12px}
+.pink{background:var(--pink)}.lime{background:var(--lime)}.mint{background:var(--mint)}.coral{background:var(--coral)}.olive{background:var(--olive)}.blue{background:var(--blue)}
+.scene{position:relative;margin:8px 14px 18px 0}
+.scene svg{width:100%;height:auto;display:block;border-radius:6px}
+.stk{display:inline-block;font:600 13px/1.1 "Inter Tight",sans-serif;color:#111;border:1.5px solid #111;border-radius:999px;padding:5px 12px;box-shadow:2px 2px 0 #111;white-space:nowrap}
+.scene .stk{position:absolute;left:-10px;top:14px;transform:rotate(-6deg)}
+.big{font:500 clamp(44px,7vw,84px)/.9 "Inter Tight",sans-serif;letter-spacing:-.06em}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--ink);border-radius:999px;padding:4px 6px 4px 12px;background:var(--card)}
+.x{border:0;background:none;color:inherit;font:16px/1 sans-serif;cursor:pointer;width:28px;height:28px;border-radius:50%;flex:none}
+.x:hover{background:color-mix(in srgb,var(--coral) 40%,transparent)}
+.ro .x,.ro form,.ro .add{display:none!important}
+form{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+input,select{font:16px "IBM Plex Mono",monospace;padding:9px 10px;border:1.5px solid var(--ink);border-radius:6px;background:var(--card);color:var(--ink);flex:1 1 140px;min-height:44px}
+button.go{font:600 15px "Inter Tight",sans-serif;padding:0 16px;min-height:44px;border:1.5px solid #111;border-radius:999px;background:var(--lime);color:#111;cursor:pointer;box-shadow:2px 2px 0 #111}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-bottom:16px}
+.card{border:2px solid var(--ink);background:var(--card);border-radius:10px;overflow:hidden;position:relative}
+.card .hd{font-size:20px}
+.city{margin:0 0 28px}.city h3{font:500 clamp(28px,4vw,40px)/1 "Inter Tight",sans-serif;letter-spacing:-.04em;margin:0 0 4px}.city .src{color:var(--mute);font-size:13px;margin:0 0 14px}
+details.city>summary{list-style:none;cursor:pointer;border:2px solid var(--ink);border-radius:10px;padding:14px 52px 14px 16px;position:relative;background:var(--card);margin-bottom:12px}
+details.city>summary::-webkit-details-marker{display:none}
+details.city>summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);font:500 30px/1 "Inter Tight",sans-serif}
+details.city[open]>summary::after{content:"\2212"}
+details.city>summary:hover{background:color-mix(in srgb,var(--lime) 35%,var(--card))}
+details.city>summary h3{margin:0}details.city>summary .src{margin:4px 0 0}
+#modal{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:16px}
+#modal[hidden]{display:none}
+.mbox{background:var(--bg);color:var(--ink);border:2px solid var(--ink);border-radius:14px;max-width:1000px;width:100%;max-height:88vh;overflow:auto;padding:20px;position:relative;box-shadow:6px 6px 0 var(--pink)}
+.mbox h3{font:500 clamp(28px,4vw,40px)/1 "Inter Tight",sans-serif;letter-spacing:-.04em;margin:0 48px 6px 0}
+.mx{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:var(--lime);color:#111;font:600 22px/1 sans-serif;cursor:pointer}
+.card ul.g{margin:0;padding:14px 14px 14px 32px;display:grid;gap:6px;font-size:14px}
+.card .pic{display:block;width:100%;aspect-ratio:5/2;object-fit:cover;border-bottom:2px solid var(--ink)}
+.card .pic svg{display:block;width:100%;height:100%}
+.card .links{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 14px}
+.card .links a,.card .links label{font:600 14px "Inter Tight",sans-serif;border:1.5px solid var(--ink);border-radius:999px;padding:8px 14px;color:inherit;text-decoration:none;cursor:pointer;min-height:40px;display:inline-flex;align-items:center}
+.card .links a:hover,.card .links label:hover{background:var(--lime);color:#111}
+.card dl{margin:0;padding:14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:14px}
+.card dt{color:var(--mute)}.card dd{margin:0;overflow-wrap:anywhere}
+.card a{color:inherit}
+.panel{border:2px solid var(--ink);border-radius:10px;padding:16px;background:var(--card)}
+.day{margin:0 0 18px}.day h3{font:600 22px "Inter Tight",sans-serif;letter-spacing:-.03em;margin:0 0 8px}
+.row{display:grid;grid-template-columns:8.5em minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border-top:1px dashed var(--mute)}
+.row b{font-weight:500;white-space:nowrap}
+.fits{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.fit{position:relative;border-radius:8px;overflow:hidden;border:1.5px solid var(--ink);background:var(--card)}
+.fit img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.fit .ph{aspect-ratio:3/4;display:grid;place-items:center;text-align:center;padding:10px;font-size:13px;background:linear-gradient(#cfeaff 60%,#c6dd7a 60%)}
+.fit p{margin:0;padding:6px 8px;font-size:12px}
+.fit .x{position:absolute;top:4px;right:4px;background:var(--card)}
+ul.ck{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+ul.ck li{display:flex;align-items:center;gap:10px;text-transform:uppercase;font-size:14px}
+ul.ck label{display:flex;align-items:center;gap:10px;flex:1;min-height:40px;cursor:pointer}
+ul.ck input{flex:none;width:22px;height:22px;min-height:0;accent-color:#111}
+.tag{font:600 11px/1 "Inter Tight",sans-serif;font-style:normal;text-transform:none;padding:3px 7px;border-radius:999px;border:1px solid #111;color:#111;white-space:nowrap;vertical-align:middle}.tag.ai{background:var(--lime)}.tag.host{background:var(--mint)}
+ul.ck .done span{text-decoration:line-through;color:var(--mute)}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;margin-bottom:16px}
+.note{padding:16px;border:1.5px solid #111;border-radius:10px;color:#111;box-shadow:3px 3px 0 #111;position:relative}
+.note b{display:block;font:600 15px "Inter Tight",sans-serif;margin-bottom:4px}
+.note p{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}
+.empty{color:var(--mute);font-size:13px;margin:0}
+.float{position:absolute;transform:rotate(var(--r));pointer-events:none}
+.secthead{position:relative}
+.secthead .stk{position:absolute;right:0;top:4px;transform:rotate(5deg)}
+.music{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.music a{font-weight:500;color:inherit;overflow-wrap:anywhere}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+#toast.on{opacity:1}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}.col{border-right:0;border-bottom:2px solid var(--ink)}.col:last-child{border-bottom:0}.secthead .stk,.float{display:none}}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr) auto}.row b{grid-column:1/-1;margin-bottom:-8px}}
+@media(prefers-reduced-motion:no-preference){.stk{transition:transform .2s}.stk:hover{transform:rotate(0) scale(1.06)}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="flower" viewBox="0 0 24 24"><circle cx="12" cy="6" r="4.5"/><circle cx="18" cy="11" r="4.5"/><circle cx="15.5" cy="18" r="4.5"/><circle cx="8.5" cy="18" r="4.5"/><circle cx="6" cy="11" r="4.5"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="M12 1l2.2 7.8L22 6.5l-5.8 5.5L22 17.5l-7.8-2.3L12 23l-2.2-7.8L2 17.5l5.8-5.5L2 6.5l7.8 2.3z"/></symbol>
+<symbol id="spark" viewBox="0 0 24 24"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 22S1 15 1 8a5.5 5.5 0 0 1 11-1 5.5 5.5 0 0 1 11 1c0 7-11 14-11 14z"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM2 12h20M12 2c3 3 3 17 0 20M12 2c-3 3-3 17 0 20"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" d="M7 12h10M13 8l4 4-4 4"/></symbol>
+<symbol id="clover" viewBox="0 0 24 24"><rect x="2" y="2" width="9" height="9" rx="4.5"/><rect x="13" y="2" width="9" height="9" rx="4.5"/><rect x="2" y="13" width="9" height="9" rx="4.5"/><rect x="13" y="13" width="9" height="9" rx="4.5"/></symbol>
+<symbol id="hour" viewBox="0 0 24 24"><path d="M4 2h16v3l-6 7 6 7v3H4v-3l6-7-6-7z"/></symbol>
+<symbol id="plane" viewBox="0 0 24 24"><path d="M21 15.5v-2l-8-5V3a1.5 1.5 0 0 0-3 0v5.5l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-6z"/></symbol>
+</svg>
+<div class="page">
+<div class="band"><div class="wrap">
+ <div class="top"><span>Spring break hub</span><span class="ic"><svg class="i"><use href="#flower"/></svg><svg class="i"><use href="#star"/></svg></span></div>
+ <h1 id="title" data-k="title" spellcheck="false"></h1>
+ <p class="hint" id="hint">Everything for the trip in one place. Tap any text or use the add buttons to update it.</p>
+</div></div>
+
+<section class="band" id="destination"><div class="wrap">
+ <div class="secthead"><h2>The Destination</h2><span class="stk pink">pack your bags</span></div>
+ <div class="grid">
+  <div class="col"><div class="hd pink">Where<svg class="i"><use href="#globe"/></svg></div><div class="bd">
+   <div id="where" data-k="where" style="text-transform:uppercase"></div>
+   <div class="scene"><span class="stk lime" id="meet"></span>
+   <svg viewBox="0 0 320 210" role="img" aria-label="Flat illustration of a sunset over the water with a palm tree">
+    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#06aeff"/><stop offset="1" stop-color="#f593f0"/></linearGradient></defs>
+    <rect width="320" height="210" fill="url(#sky)"/>
+    <circle cx="170" cy="128" r="58" fill="#e4ff7c"/><circle cx="170" cy="128" r="40" fill="#f96553" opacity=".55"/>
+    <path d="M0 132c40-12 80 12 120 0s80-12 120 0 60 8 80 2v76H0z" fill="#b2d8cc"/>
+    <path d="M0 158c40-10 80 10 120 0s80-10 120 0 60 6 80 0v52H0z" fill="#8fa844"/>
+    <path d="M0 184c50-8 100 8 160 0s110-8 160 0v26H0z" fill="#e8d9a8"/>
+    <path d="M262 200c-6-40-4-82 10-118" stroke="#111" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <g fill="#111"><path d="M272 84c-20-14-44-12-60 2 22-4 40 0 60-2z"/><path d="M272 84c-4-22 6-40 26-50-12 18-16 32-26 50z"/><path d="M272 84c18-12 40-10 48 4-18-4-32-4-48-4z"/><path d="M272 84c-22 2-36 16-40 34 14-16 26-26 40-34z"/><path d="M272 84c22 4 34 20 34 38-10-16-22-28-34-38z"/></g>
+   </svg></div>
+  </div></div>
+  <div class="col"><div class="hd lime">When<svg class="i"><use href="#clover"/></svg></div><div class="bd">
+   <div id="when" data-k="when" style="text-transform:uppercase"></div>
+   <div><div class="big" id="count"></div><div id="countlbl" style="text-transform:uppercase"></div></div>
+   <form data-add="start"><input type="date" id="start" aria-label="Trip start date"><button class="go">Set date</button></form>
+  </div></div>
+  <div class="col"><div class="hd mint">Who<svg class="i"><use href="#heart"/></svg></div><div class="bd">
+   <div class="chips" id="crew"></div>
+   <form data-add="crew"><input name="n" placeholder="Add a friend" aria-label="Friend's name"><button class="go">Add</button></form>
+  </div></div>
+ </div>
+</div></section>
+
+<section class="band" id="stays"><div class="wrap">
+ <div class="secthead"><h2>The Stays</h2><span class="stk mint">home sweet airbnb</span></div>
+ <p class="hint" style="text-align:left;margin-bottom:16px">Tap "House guide + rules" on any stay for wifi, keys, beds and house rules.</p>
+ <div class="cards" id="stayList"></div>
+ <form data-add="stays" class="panel"><input name="name" placeholder="Airbnb name" required><input name="link" placeholder="Listing link (https://...)"><input name="address" placeholder="Address"><input name="checkin" placeholder="Check in"><input name="checkout" placeholder="Check out"><input name="note" placeholder="Door code, wifi, notes"><button class="go">Add stay</button></form>
+</div></section>
+
+<section class="band" id="flights"><div class="wrap">
+ <div class="secthead"><h2>The Travel</h2><span class="stk blue">wheels up</span></div>
+ <div class="cards" id="flightList"></div>
+ <form data-add="flights" class="panel"><input name="who" placeholder="Who (or Everyone)" required><input name="day" placeholder="Date"><input name="flight" placeholder="Flight, train or bus"><input name="dep" placeholder="Departs (city, time)"><input name="arr" placeholder="Arrives (city, time)"><input name="conf" placeholder="Confirmation code"><button class="go">Add trip</button></form>
+</div></section>
+
+<section class="band" id="plan"><div class="wrap">
+ <div class="secthead"><h2>The Itinerary</h2><span class="stk coral">vacay all day</span></div>
+ <div class="panel"><div id="dayList"></div>
+ <form data-add="days"><input name="day" placeholder="Day (like Sat, Mar 14)" required><input name="time" placeholder="Time"><input name="what" placeholder="Plan, place, reservation" required><button class="go">Add plan</button></form></div>
+</div></section>
+
+<section class="band" id="prep"><div class="wrap">
+ <div class="secthead"><h2>Before We Go</h2><span class="stk lime">save for later</span></div>
+ <p class="hint" style="text-align:left;margin-bottom:16px">Tap a box to open it.</p>
+ <div id="prepList"></div>
+</div></section>
+
+<section class="band" id="move"><div class="wrap">
+ <div class="secthead"><h2>Getting Around</h2><span class="stk blue">6 girls, 1 group chat</span></div>
+ <div id="moveList"></div>
+</div></section>
+
+<section class="band" id="laws"><div class="wrap">
+ <div class="secthead"><h2>Know Before You Party</h2><span class="stk coral">don't get fined</span></div>
+ <div id="lawList"></div>
+</div></section>
+
+<section class="band" id="fits"><div class="wrap">
+ <div class="secthead"><h2>The Fits</h2><span class="stk lime">core memory</span></div>
+ <p class="hint" style="text-align:left;margin-bottom:16px">Sample looks for each stop, planned around normal mid March weather. Check the real forecast the week before.</p>
+ <div id="lookList" style="margin-bottom:28px"></div>
+ <div class="city"><h3>Our fits board</h3><p class="src">Upload what you're actually bringing.</p></div>
+ <div class="grid">
+  <div class="col"><div class="hd lime">Day looks<svg class="i"><use href="#star"/></svg></div><div class="bd"><div class="fits" id="fit-day"></div></div></div>
+  <div class="col"><div class="hd coral">Night looks<svg class="i"><use href="#spark"/></svg></div><div class="bd"><div class="fits" id="fit-night"></div></div></div>
+  <div class="col"><div class="hd pink">Party looks<svg class="i"><use href="#flower"/></svg></div><div class="bd"><div class="fits" id="fit-party"></div></div></div>
+ </div>
+ <form id="fitForm" class="panel" style="margin-top:16px"><select name="cat" aria-label="Look type"><option value="day">Day look</option><option value="night">Night look</option><option value="party">Party look</option></select><input name="who" placeholder="Whose fit"><input name="note" placeholder="Caption (optional)"><input type="file" name="img" accept="image/*" aria-label="Outfit photo" id="fitFile"><button class="go">Add fit</button></form>
+</div></section>
+
+<section class="band" id="lists"><div class="wrap">
+ <div class="secthead"><h2>The Lists</h2><span class="stk pink">main character energy</span></div>
+ <p class="music" id="recs"></p>
+ <div class="grid">
+  <div class="col"><div class="hd blue">Places to go<svg class="i"><use href="#arrow"/></svg></div><div class="bd"><ul class="ck" id="l-places"></ul><form data-add="places"><input name="t" placeholder="Add a place" required><button class="go">Add</button></form></div></div>
+  <div class="col"><div class="hd olive">Things to pack<svg class="i"><use href="#clover"/></svg></div><div class="bd"><ul class="ck" id="l-pack"></ul><form data-add="pack"><input name="t" placeholder="Add an item" required><button class="go">Add</button></form></div></div>
+  <div class="col"><div class="hd coral">To do<svg class="i"><use href="#hour"/></svg></div><div class="bd"><ul class="ck" id="l-tasks"></ul><form data-add="tasks"><input name="t" placeholder="Add a task" required><button class="go">Add</button></form></div></div>
+ </div>
+</div></section>
+
+<section class="band" id="chat"><div class="wrap">
+ <div class="secthead"><h2>The Group Chat</h2><span class="stk mint">for the plot</span></div>
+ <div class="music" id="music"></div>
+ <div class="wall" id="noteList"></div>
+ <form data-add="notes" class="panel"><input name="who" placeholder="Your name" required><input name="text" placeholder="Idea, song, link, hot take" required style="flex-basis:300px"><button class="go">Post</button></form>
+ <form data-add="playlist" class="panel" style="margin-top:12px"><input name="u" placeholder="Paste your group playlist link (https://...)" required style="flex-basis:300px"><button class="go">Save playlist</button></form>
+</div></section>
+</div>
+<div id="toast" role="status"></div>
+<div id="modal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-label="House guide"><button class="mx" id="mclose" aria-label="Close">×</button><div id="mbody"></div></div></div>
+<script id="state" type="application/json">{"title": "Spring Break '27", "where": "Lisbon / Lagos / Barcelona", "when": "March 13 to 21, 2027", "start": "2027-03-13", "crew": ["Chloe", "Sadie", "Brooke", "Reese", "Megan", "Mia"], "playlist": "https://open.spotify.com/playlist/21eSg70NGD5GWS8LZixz29", "stays": [{"name": "Lisbon Airbnb", "link": "", "address": "See the group Airbnb reservation", "checkin": "Sun, Mar 14", "checkout": "Tue, Mar 16 (2 nights)", "note": "All 6 of us. Address is in the Airbnb app.", "scene": "lisbon"}, {"name": "Lagos: Casa Latina", "link": "", "address": "Near the old town, Lagos (full address in the group chat)", "checkin": "Tue, Mar 16", "checkout": "Thu, Mar 18 (2 nights)", "note": "Wifi, keys, pool and house rules are in the house guide.", "scene": "lagos"}, {"name": "Barcelona: La Rambla Guest House", "link": "", "address": "Near La Rambla, Boqueria Market and Plaça de Catalunya (exact address in the VRBO reservation)", "checkin": "Thu, Mar 18, after 2 PM", "checkout": "Sun, Mar 21, before 11 AM", "note": "Beds, check in and house rules are in the house guide.", "scene": "barcelona"}], "flights": [{"who": "Chloe + Mia", "day": "Sat, Mar 13", "flight": "United 3550, DFW to Newark", "dep": "DFW Terminal E 4:21 PM", "arr": "Newark EWR Terminal C 8:56 PM", "conf": ""}, {"who": "Chloe + Mia", "day": "Sun, Mar 14", "flight": "United 64, Newark to Lisbon", "dep": "Newark EWR Terminal C 9:25 PM, Sun Mar 14", "arr": "Lisbon Terminal 1 8:10 AM, Mon Mar 15", "conf": ""}, {"who": "Everyone", "day": "Tue, Mar 16", "flight": "FlixBus Route 1112, Lisbon to Lagos", "dep": "Lisbon Sete Rios Terminal 7:15 AM, platform 1 or 2 (arrive 15 min early)", "arr": "Lagos 11:05 AM, platform 2", "conf": ""}, {"who": "Everyone", "day": "Thu, Mar 18", "flight": "TAP 1902 Faro to Lisbon, then TAP 1036 Lisbon to Barcelona", "dep": "Faro 11:10 AM, lands Lisbon 12:10 PM (2h 10m layover)", "arr": "Lisbon T1 2:20 PM, lands Barcelona T1 5:15 PM", "conf": ""}, {"who": "Chloe + Mia", "day": "Sun, Mar 21", "flight": "UA9317 + UA8866 (Lufthansa), UA1597: Barcelona to Frankfurt to Houston to DFW", "dep": "Barcelona T1 6:50 AM; Frankfurt 10:00 AM; Houston IAH 4:25 PM", "arr": "Frankfurt 9:00 AM; Houston 3:00 PM; DFW Terminal E 5:53 PM", "conf": ""}, {"who": "Sadie, Reese + Brooke", "day": "Sat, Mar 13", "flight": "DFW to Lisbon (LIS)", "dep": "DFW 7:00 AM, Mar 13", "arr": "Lisbon 8:55 AM, Mar 14", "conf": ""}, {"who": "Sadie, Reese + Brooke", "day": "Sun, Mar 21", "flight": "Barcelona (BCN) to DFW", "dep": "Barcelona 6:50 AM", "arr": "DFW 3:25 PM", "conf": ""}, {"who": "Megan", "day": "", "flight": "Not booked yet", "dep": "", "arr": "", "conf": ""}], "days": [{"day": "Sat, Mar 13", "time": "4:21 PM", "what": "Chloe + Mia: fly DFW to Newark (night in New York)"}, {"day": "Sat, Mar 13", "time": "7:00 AM", "what": "Sadie, Reese + Brooke: fly DFW to Lisbon (overnight)"}, {"day": "Sun, Mar 14", "time": "8:55 AM", "what": "Sadie, Reese + Brooke land in Lisbon, head to the Airbnb"}, {"day": "Sun, Mar 14", "time": "Afternoon", "what": "Grocery run at My Auchan, the closest store"}, {"day": "Sun, Mar 14", "time": "9:25 PM", "what": "Chloe + Mia: fly Newark to Lisbon (overnight)"}, {"day": "Mon, Mar 15", "time": "8:10 AM", "what": "Chloe + Mia land in Lisbon, head to the Airbnb"}, {"day": "Mon, Mar 15", "time": "Breakfast", "what": "Copenhagen Coffee Lab & Bakery"}, {"day": "Mon, Mar 15", "time": "Lunch", "what": "Nannarella gelato"}, {"day": "Mon, Mar 15", "time": "Afternoon", "what": "Jardim da Estrela park"}, {"day": "Mon, Mar 15", "time": "Dinner", "what": "Pão de Canela"}, {"day": "Mon, Mar 15", "time": "Night", "what": "Foxtrot cocktails (buy any drinks to go before 11 PM)"}, {"day": "Tue, Mar 16", "time": "7:00 AM", "what": "Be at Sete Rios bus terminal"}, {"day": "Tue, Mar 16", "time": "7:15 AM", "what": "FlixBus to Lagos"}, {"day": "Tue, Mar 16", "time": "11:05 AM", "what": "Arrive in Lagos, check in at Casa Latina"}, {"day": "Tue, Mar 16", "time": "Afternoon", "what": "Benagil cave boat tour (or move it to Wed morning if it feels rushed)"}, {"day": "Tue, Mar 16", "time": "Dinner", "what": "Restaurante Portofinos"}, {"day": "Wed, Mar 17", "time": "Morning", "what": "Beach day"}, {"day": "Wed, Mar 17", "time": "Afternoon", "what": "Ponta da Piedade boardwalk"}, {"day": "Thu, Mar 18", "time": "8:30 AM", "what": "Leave Lagos for Faro airport with José (about 55 min)"}, {"day": "Thu, Mar 18", "time": "11:10 AM", "what": "Everyone flies Faro to Barcelona on TAP, with a 2h 10m layover in Lisbon"}, {"day": "Thu, Mar 18", "time": "5:15 PM", "what": "Land in Barcelona, check in at La Rambla Guest House"}, {"day": "Sun, Mar 21", "time": "6:50 AM", "what": "Sadie, Reese + Brooke fly home to DFW (lands 3:25 PM)"}, {"day": "Sun, Mar 21", "time": "5:53 PM", "what": "Chloe + Mia land at DFW via Frankfurt and Houston"}], "fits": [], "places": [{"t": "Bo de Bo sandwiches (Barcelona, a must)", "d": false}, {"t": "Honest Greens", "d": false}, {"t": "Copenhagen Coffee Lab & Bakery (Lisbon breakfast)", "d": false}, {"t": "Nannarella gelato (Lisbon)", "d": false}, {"t": "Jardim da Estrela park (Lisbon)", "d": false}, {"t": "Pão de Canela dinner (Lisbon)", "d": false}, {"t": "Foxtrot cocktails (Lisbon)", "d": false}, {"t": "Benagil cave boat tour (Lagos)", "d": false}, {"t": "Restaurante Portofinos (Lagos)", "d": false}, {"t": "Ponta da Piedade boardwalk (Lagos)", "d": false}, {"t": "Praia Dona Ana (Lagos)", "d": false, "by": "host"}, {"t": "Meia Praia by ferry (Lagos)", "d": false, "by": "host"}, {"t": "Za Zu Beach Club, Praia da Luz", "d": false, "by": "host"}, {"t": "Sagrada Família (Barcelona, Fri Mar 19 or Sat Mar 20)", "d": false}, {"t": "Picasso Museum (Barcelona, walkable from our place)", "d": false, "by": "ai"}, {"t": "Casa Batlló (Barcelona)", "d": false, "by": "ai"}, {"t": "MNAC on Montjuïc (Barcelona)", "d": false, "by": "ai"}, {"t": "National Tile Museum (Lisbon)", "d": false, "by": "ai"}, {"t": "MAAT by the river in Belém (Lisbon)", "d": false, "by": "ai"}, {"t": "Gulbenkian Museum (Lisbon)", "d": false, "by": "ai"}], "pack": [{"t": "Passport", "d": false}, {"t": "EU plug adapter", "d": false}, {"t": "Sunglasses + SPF", "d": false}, {"t": "Light jacket for chilly nights", "d": false}], "tasks": [{"t": "Buy Sagrada Família tickets on sagradafamilia.org around Jan 19 (they open about 2 months ahead)", "d": false}, {"t": "Text our promoter around Mar 11, then again the day of each night out", "d": false}, {"t": "Check every passport is valid through at least Sept 2027", "d": false}, {"t": "Before we fly, check if ETIAS has started (not required yet)", "d": false}, {"t": "Megan: book flights", "d": false}, {"t": "Download the FlixBus app", "d": false}, {"t": "Confirm Faro transfer with José", "d": false}, {"t": "Accept the Airbnb group invite", "d": false}, {"t": "Pack a small travel smoke detector for Barcelona (listing says none)", "d": false}, {"t": "Bring cash for Lagos BNB", "d": false}, {"t": "Get an eSIM or international plan", "d": false}, {"t": "Book Benagil boat tour from Lagos marina (free cancellation)", "d": false}, {"t": "Ask José for a van for 6 to Faro on Mar 18", "d": false}, {"t": "Reserve rides to Barcelona airport for about 4:30 AM Mar 21", "d": false}, {"t": "Download Bolt, Uber, Cabify, FlixBus", "d": false}], "notes": [], "guides": [{"city": "Lisbon", "src": "The listing details are in the Airbnb app. Accept the group invite to see them.", "cards": [{"h": "Before you go", "items": ["Address, check in steps, wifi and house rules are in the Airbnb reservation", "Sadie, Reese and Brooke arrive Sun, Mar 14; Chloe and Mia land Mon, Mar 15 at 8:10 AM", "Checkout is Tue, Mar 16, and the FlixBus to Lagos leaves Sete Rios at 7:15 AM, so plan an early morning"]}], "key": "lisbon"}, {"city": "Lagos: Casa Latina", "src": "From the Casa Latina guest manual.", "cards": [{"h": "Beds", "items": ["Wifi name and password are in the group chat", "2 bedrooms: one double bed, one room with two singles that push together", "Extra sheets are in the left closet of the 2nd bedroom"]}, {"h": "Keys", "items": ["4 keys: #1 and #2 open the building gate and front door, #3 is the apartment, #4 is the rooftop pool deck", "Turn the key at least 2 times to lock the apartment door", "Leave all keys on the kitchen counter when you check out", "Lost keys cost €600 (they have to change the locks)"]}, {"h": "Emergency", "items": ["Police and medical: 112", "US Embassy Lisbon: +351 21 770 2122 (business hours)", "Host contacts are in the group chat"]}, {"h": "Pool + towels", "items": ["Rooftop pool: elevator to the 5th floor, then key #4 for the door", "Yellow/green towels are beach towels, green/white/yellow are pool only", "Bathroom towels stay inside the apartment", "Beach chairs are on the balcony behind the left sliding door. Shake the sand off before putting them back"]}, {"h": "House rules", "items": ["No smoking or vaping anywhere in the apartment or on the patio", "Turn off the AC when you leave and keep windows closed while it runs", "Master bathroom toilet shower: turn the holder back to off after using it or it can flood", "Showers can overflow, so use the foot towel"]}, {"h": "How stuff works", "items": ["AC: the white remote runs all 3 zones. Aim it at the wall panel (living room) or each bedroom unit. About 21°C is comfy", "TV: Toshiba remote, press red, then the blue home button", "Washer and dryer are on the patio behind the black sliding door. Press inicio to start", "Coffee maker uses Delta capsules from Lidl or Pingo Doce", "Trash and recycling bins are on the street out front"]}, {"h": "Beaches", "items": ["Closest (about 20 min walk): Praia da Batata, Praia Dona Ana, Porto de Mós", "Meia Praia: take the little €0.75 ferry from the promenade near the center", "West of Lagos: Praia da Luz, Salema, Burgau", "East of Lagos: Alvor, Carvoeiro"]}, {"h": "Food + getting around", "items": ["Faro airport transfer: José (number in the group chat, about €100 one way)", "Groceries: Lidl and Pingo Doce, both 5 min walk", "Town center is under 15 min on foot", "Za Zu Beach Club in Praia da Luz for ocean view Portuguese food", "Casa Chico Zé on the N125: lunch only, 12 to 5, closed Sundays", "Taxis and Uber work; the train station is behind the marina", "Evenings get breezy and chilly, so bring a layer"]}], "key": "lagos"}, {"city": "Barcelona: La Rambla Guest House", "src": "From the VRBO listing.", "cards": [{"h": "Check in + out", "items": ["Check in after 2:00 PM on Thu, Mar 18", "Check out before 11:00 AM on Sun, Mar 21 (we leave super early for the 6:50 AM flight)", "Bring a government photo ID; a card or cash deposit may be asked at check in"]}, {"h": "Beds + space", "items": ["Bedrooms 1 and 2: one double bed each", "Bedroom 3: a double sofa bed", "1 bathroom for all 6 of us, so plan shower turns", "Balcony, AC, TV and free wifi"]}, {"h": "What's there", "items": ["Kitchen with microwave", "Washer", "Towels, soap, shampoo and a hair dryer", "Jetted tub"]}, {"h": "House rules", "items": ["No smoking", "No events or parties", "No pets"]}, {"h": "Before you leave", "items": ["Load the dishwasher", "Strip the beds you used", "Take out the trash", "Turn off lights, lock the doors and return the keys"]}, {"h": "Heads up", "items": ["The host says there are no smoke or carbon monoxide detectors, so bring a small travel one", "Right by La Rambla, Boqueria Market and Plaça de Catalunya"]}], "key": "barcelona"}], "looks": [{"city": "Lisbon, Mar 14 to 16", "src": "Usually about 63°F in the day and 52°F at night, with a good chance of a rainy day. Steep hills and slippery cobblestones everywhere.", "cards": [{"h": "Day: hills + trams", "items": ["Straight leg jeans or a black mini with tights", "Baby tee or fitted long sleeve", "Trench or oversized blazer (rain backup)", "Sambas or any flat sneakers, never heels on cobblestones", "Small crossbody worn in front for pickpockets", "Tiny umbrella in your bag"]}, {"h": "Night: Bairro Alto", "items": ["Black mini or leather look skirt with sheer tights", "Corset or going out top under a leather jacket", "Flat boots or chunky loafers for the hills", "Budget: everyone drinks in the street here, so a cheap beer from a mini market works", "Bars run about €3 to €4 a beer and €5 to €8 a cocktail", "Bigger clubs in Cais do Sodré are often free before midnight"]}]}, {"city": "Lagos, Mar 16 to 18", "src": "Usually sunny and around 63 to 66°F, low near 52°F. The ocean is about 60°F, so it's more pics than swimming. Breezy, chilly evenings.", "cards": [{"h": "Day: beach + rooftop pool", "items": ["Bikini under a linen button up and matching shorts", "Zip hoodie or knit for the wind", "Sandals or slides, big sunnies, claw clip", "SPF even if it feels cool", "Tote with a beach towel (the yellow/green ones from the apartment)"]}, {"h": "Night: Rua 25 de Abril", "items": ["Low rise jeans or a denim mini", "Halter or lace cami with a cropped jacket", "Sneakers or boots, the old town is all cobblestones", "Budget: it's a bar town more than a club town", "Backpacker bars like Three Monkeys do pints around €3 to €5 and cocktails €5 to €7"]}]}, {"city": "Barcelona, Mar 18 to 21", "src": "Usually about 61 to 63°F in the day and around 48°F at night. Mostly dry, cooler than Portugal after dark.", "cards": [{"h": "Sagrada Família day", "items": ["Shoulders and knees covered or you can be turned away", "Wide leg jeans or a midi skirt", "Fitted long sleeve or a cardigan over a cami", "Comfy sneakers, no flip flops", "Light scarf in your bag as backup"]}, {"h": "Day: Gothic Quarter + beach walk", "items": ["Mini skirt or shorts with tights, oversized sweater", "Cute jacket for the breeze by the water", "Sneakers for all the walking", "Crossbody zipped and in front, La Rambla is pickpocket central"]}, {"h": "Night out: Port Olímpic clubs", "items": ["Dress up here: black mini dress or a satin slip with a blazer", "Flat boots or platform sneakers, no kitten heels, we walk everywhere", "Clubs stay empty until 2 AM and peak 3 to 5 AM", "Budget: get on a guest list. Opium's is free until 1:30 AM Wed and Thu, until 1 AM Fri and Sat", "Cocktails inside are €15+, so pregame at the apartment", "Saturday night is risky, the flight home leaves at 6:50 AM Sunday"]}]}], "move": [{"city": "Apps to download before you fly", "src": "Get these set up with a card at home so nobody is stuck at the airport.", "cards": [{"h": "Rides", "items": ["Bolt and Uber for Lisbon and Lagos. Open both and take the cheaper one, Bolt usually wins", "Cabify for Barcelona (also Uber, Bolt and FreeNow)", "With 6 of you plus luggage, book an XL (6 seat) or split into 2 cars", "Split rides on Splitwise so one person isn't fronting everything"]}, {"h": "Everything else", "items": ["FlixBus app for the Lisbon to Lagos bus (boarding pass and live tracking)", "Google Maps with Lisbon, Lagos and Barcelona downloaded offline", "An eSIM or international plan for everyone so the group chat works"]}]}, {"city": "Lisbon", "src": "Hilly and walkable, but your feet will feel it. Metro, trams and buses all run on one card.", "cards": [{"h": "Best deal", "items": ["Get a Navegante card (€0.50) at any metro station", "Pay as you go (zapping) is about €1.70 a ride", "Or load the 24 hour Carris/Metro pass for €7.25, worth it after about 4 rides", "Covers metro, trams (including the famous yellow ones), buses and the funiculars"]}, {"h": "Airport + big moves", "items": ["Airport to the city by Bolt or Uber is usually €8 to €15 a car", "Bolt XL or Uber XL fits 6 for only a few euros more", "Tue, Mar 16: get a Bolt XL to Sete Rios around 6:45 AM for the 7:15 AM bus, don't count on the metro with bags that early", "Late nights: Bolt home from Bairro Alto, don't walk the hills alone"]}]}, {"city": "Lagos", "src": "Tiny old town, you'll walk almost everywhere.", "cards": [{"h": "Around town", "items": ["Walk to the old town in under 15 minutes", "Beaches like Dona Ana and Batata are about a 20 minute walk", "€0.75 ferry across the marina to Meia Praia", "Taxis and Uber for late nights"]}, {"h": "Benagil + Faro", "items": ["Benagil cave is about 40 minutes away and you can only go in on a licensed boat or guided kayak tour, no swimming in", "Book a tour that leaves from Lagos marina so you don't need a car", "March seas can cancel boat tours, so book one with free cancellation", "Thu, Mar 18: Faro airport is about 55 minutes by car. Ask José for a van for 6 and leave by about 8:30 AM for the 11:10 AM flight", "José quotes about €100 one way for a car, so get his van price first"]}]}, {"city": "Barcelona", "src": "Metro is fast and easy. Rides are best for the airport and late nights.", "cards": [{"h": "Best deal", "items": ["Hola Barcelona card: unlimited metro and bus and it includes the airport metro. 48h €17.50, 72h €25.50", "T-casual: 10 rides for about €13 and you can share one card, but it doesn't work on the airport metro", "Our pick: buy a 72h Hola card on your phone when you land Thursday (it's 10% off online) and ride the metro in"]}, {"h": "Airport + nights", "items": ["Sun, Mar 21: the 6:50 AM flight means leaving around 4:30 AM. Reserve Cabify or Uber cars ahead (Uber lets you book up to 30 days out)", "Clubs at Port Olímpic: take a Cabify home, split 6 ways it's cheap", "Licensed taxis are white and yellow"]}]}], "laws": [{"city": "Everywhere", "src": "Drinking age is 18 in Portugal and Spain, so you're all good. Just don't get fined or get your drink messed with.", "cards": [{"h": "Stay safe", "items": ["Never leave drinks alone and stick together, buddy system all night", "Keep phones zipped away in crowds and on La Rambla", "Never buy anything from street sellers, especially drinks or anything else they offer you", "Carry a photo of your passport and keep the real one locked up"]}]}, {"city": "Lisbon", "src": "The chillest of the three, but there's a new rule.", "cards": [{"h": "Drinks to go", "items": ["Drinking in the street is still allowed in Lisbon (that's the Bairro Alto thing)", "But since Feb 2026, no shop or bar can sell you a drink to go after 11 PM Sun to Thu, or after midnight Fri and Sat", "Your Lisbon nights are Sun and Mon, so the cutoff is 11 PM. Grab drinks before then"]}]}, {"city": "Lagos + the Algarve", "src": "Beach towns are cracking down on party tourists.", "cards": [{"h": "Watch out", "items": ["Nearby Albufeira fines €300 to €1,500 for walking around in a bikini or drinking in the street", "Lagos hasn't copied it yet, but cover up off the beach anyway", "No swimming into Benagil cave, it's fined"]}]}, {"city": "Barcelona", "src": "The strictest. A new law started Feb 15, 2026 and police can make tourists pay on the spot by card.", "cards": [{"h": "Do not", "items": ["No open containers: drinking a can on the street is €30 to €100", "Street drinking parties (botellón) are €100 to €600", "Shops can't sell alcohol after 10 PM, so buy pregame drinks early", "Peeing in the street can cost up to €750", "No bikinis or tops off away from the beach, up to €300", "Buying from street sellers can cost up to €600"]}, {"h": "Pub crawls", "items": ["Organized drinking routes are now banned, so skip any pub crawl someone pitches on the street", "Guest lists are the legit way to get into clubs free"]}]}], "recs": "https://maps.app.goo.gl/te1EwBj4Zu2rdoGa9", "prep": [{"city": "Booking timeline", "src": "What to book and when, so nothing sells out.", "cards": [{"h": "Now (December)", "items": ["Everyone checks passports are good through Sept 2027", "Megan books flights", "Get eSIMs or international plans sorted", "Start a group Splitwise"]}, {"h": "Mid January", "items": ["Around Jan 19: Sagrada Família tickets go on sale about 2 months out. Pick the Under 30 option", "Casa Batlló: prices go up the closer you book, so buy early if we want it"]}, {"h": "February", "items": ["Around Feb 19: Sagrada Família tower tickets open about 1 month out", "Book dinner reservations for 6 (Pão de Canela, Portofinos and anything in Barcelona)", "Ask José for a van quote for 6 to Faro"]}, {"h": "Early March", "items": ["Book the Benagil boat tour from Lagos (free cancellation, March seas can cancel it)", "Around Mar 11: text our promoter with our Barcelona dates, nights we want, and that we're 6 girls", "Reserve Cabify or Uber for 4:30 AM Sun Mar 21 to the Barcelona airport"]}, {"h": "Day of", "items": ["Text the promoter again the afternoon of each night out to confirm the list and arrival time", "Opium's guest list is free until 1:30 AM Thu and 1 AM Fri and Sat, so get there before that"]}]}, {"city": "Museum deals for students + under 30", "src": "Bring your student ID everywhere. Our EU girl should bring her EU passport too and ask at each desk, though I didn't find EU only deals at these specific museums.", "cards": [{"h": "Barcelona", "items": ["Sagrada Família: €24 for under 30 or students instead of €26, book online", "MNAC: free every Saturday from 3 PM, that's Sat Mar 20! Book a free slot online", "Casa Batlló: student card from any country gets €6 off, book early since prices rise", "Picasso Museum: €14 online. Free Thursday afternoons, but we land Thursday at 5:15 PM so it won't work"]}, {"h": "Lisbon", "items": ["Gulbenkian: free for everyone Sunday after 2 PM (good for Sadie, Reese and Brooke on Sun), and 25% off for under 30 other days. Closed Tuesdays", "National Tile Museum: €5 with a student or youth card. Closed Mondays, so only Sunday works", "MAAT: student discount with ID. Closed Tuesdays"]}]}, {"city": "Time difference", "src": "US clocks spring forward on Sun Mar 14, in the middle of our trip. Phones update on their own.", "cards": [{"h": "Portugal (Lisbon + Lagos)", "items": ["Sat Mar 13: 6 hours ahead of Dallas", "From Sun Mar 14: 5 hours ahead of Dallas", "Noon in Dallas is 5 PM in Lisbon"]}, {"h": "Spain (Barcelona)", "items": ["6 hours ahead of Dallas", "1 hour ahead of Portugal", "So the Faro flight leaves 11:10 AM Portugal time and lands 5:15 PM Spain time"]}, {"h": "Calling home", "items": ["Morning in Dallas is mid afternoon for us", "Best time to FaceTime parents: our dinner time is their lunch"]}]}, {"city": "Words to know", "src": "Portugal speaks Portuguese, Barcelona speaks Spanish and Catalan. Lots of people speak English, but trying is cute.", "cards": [{"h": "Portuguese", "items": ["Olá: hi", "Obrigada: thank you (girls say obrigada)", "Por favor: please", "Desculpe: sorry / excuse me", "A conta, por favor: the check, please", "Quanto custa?: how much?", "Uma cerveja / um copo de vinho: a beer / a glass of wine", "Saúde!: cheers!", "Onde é a casa de banho?: where's the bathroom?", "Fala inglês?: do you speak English?", "Água sem gás: still water", "Socorro!: help!"]}, {"h": "Spanish", "items": ["Hola: hi", "Gracias: thank you", "Por favor: please", "Perdón: sorry / excuse me", "La cuenta, por favor: the check, please", "¿Cuánto cuesta?: how much?", "Una caña / una copa de vino: a small beer / a glass of wine", "¡Salud!: cheers!", "¿Dónde está el baño?: where's the bathroom?", "¿Hablas inglés?: do you speak English?", "Agua sin gas: still water", "¡Ayuda!: help!"]}, {"h": "Catalan bonus (Barcelona)", "items": ["Bon dia: good morning", "Gràcies: thank you", "Si us plau: please", "Adéu: bye"]}]}]}</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const E=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const S=JSON.parse($('#state').textContent);
+const HEAD='<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spring Break Hub</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"></head><body class="ro">';
+let SRC='',art=null,assets=null,timer=null;
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2600)};
+const del=(c,i)=>`<button class="x" data-del="${c}:${i}" aria-label="Remove">×</button>`;
+const link=(u,l='Open listing')=>/^https:\/\//.test(u||'')?`<a href="${E(u)}" target="_blank" rel="noopener">${l}</a>`:'';
+const empty=t=>`<p class="empty">${t}</p>`;
+const COLORS=['var(--lime)','var(--pink)','var(--mint)','var(--blue)','var(--coral)'];
+const SCN={
+lisbon:`<svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of Lisbon: hillside houses with terracotta roofs and a yellow tram"><defs><linearGradient id="gL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#06aeff"/><stop offset="1" stop-color="#bfe6ff"/></linearGradient></defs><rect width="400" height="160" fill="url(#gL)"/><circle cx="330" cy="40" r="20" fill="#e4ff7c"/><path d="M0 90 Q100 40 220 70 T400 60V160H0z" fill="#f6e7c8"/>${[[10,78,'#f593f0'],[46,66,'#fff'],[82,58,'#e4ff7c'],[118,54,'#b2d8cc'],[154,58,'#fff'],[190,64,'#f593f0'],[226,70,'#e4ff7c'],[262,66,'#fff'],[298,62,'#b2d8cc'],[334,60,'#f593f0'],[370,58,'#fff']].map(([x,y,c])=>`<rect x="${x}" y="${y}" width="34" height="${150-y}" fill="${c}" stroke="#111" stroke-width="1.5"/><path d="M${x-2} ${y}l19-12 19 12z" fill="#f96553" stroke="#111" stroke-width="1.5"/><rect x="${x+8}" y="${y+10}" width="7" height="9" fill="#06aeff"/><rect x="${x+20}" y="${y+10}" width="7" height="9" fill="#06aeff"/>`).join('')}<path d="M0 132h400" stroke="#111" stroke-width="2"/><g transform="translate(140 104)"><rect width="96" height="36" rx="6" fill="#ffd21f" stroke="#111" stroke-width="2"/><rect y="26" width="96" height="10" fill="#fff" stroke="#111" stroke-width="2"/>${[8,30,52,74].map(x=>`<rect x="${x}" y="6" width="16" height="14" fill="#bfe6ff" stroke="#111" stroke-width="1.5"/>`).join('')}<path d="M48 0l-10-14h20z" fill="none" stroke="#111" stroke-width="2"/><circle cx="22" cy="38" r="5" fill="#111"/><circle cx="74" cy="38" r="5" fill="#111"/></g><rect y="140" width="400" height="20" fill="#8fa844"/></svg>`,
+lagos:`<svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of Lagos: golden sea cliffs and a rock arch over turquoise water"><defs><linearGradient id="gA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f593f0"/><stop offset="1" stop-color="#ffd9a8"/></linearGradient></defs><rect width="400" height="160" fill="url(#gA)"/><circle cx="200" cy="70" r="30" fill="#e4ff7c"/><rect y="88" width="400" height="72" fill="#2cc7c0"/><path d="M0 96h400M20 112h80M180 120h90M290 106h70" stroke="#fff" stroke-width="2" opacity=".7"/><path d="M0 40 Q30 34 60 46 L78 60 L84 160 H0z" fill="#e0a256" stroke="#111" stroke-width="2"/><path d="M0 60 Q30 58 50 70" stroke="#b9772f" stroke-width="3" fill="none"/><path d="M262 52 Q300 38 340 50 L346 160 H316 Q312 112 296 112 Q280 112 278 160 H256z" fill="#e0a256" stroke="#111" stroke-width="2"/><path d="M340 40 Q372 30 400 36 V160 H352z" fill="#cf8f45" stroke="#111" stroke-width="2"/><path d="M120 94 Q128 64 140 66 Q150 70 152 160 H118z" fill="#e0a256" stroke="#111" stroke-width="2"/><path d="M60 46 Q66 40 72 48M300 46 Q306 40 312 48" stroke="#8fa844" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`,
+barcelona:`<svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of Barcelona: city skyline with tall church spires at sunset by the sea"><defs><linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f96553"/><stop offset="1" stop-color="#ffc58a"/></linearGradient></defs><rect width="400" height="160" fill="url(#gB)"/><circle cx="90" cy="96" r="34" fill="#e4ff7c"/>${[[0,96,40],[36,104,34],[66,90,30],[260,100,36],[292,86,30],[318,98,44],[358,92,42]].map(([x,y,w])=>`<rect x="${x}" y="${y}" width="${w}" height="${130-y}" fill="#f593f0" stroke="#111" stroke-width="1.5"/>`).join('')}<g fill="#f6e7c8" stroke="#111" stroke-width="1.5">${[[140,46],[160,30],[184,24],[208,30],[228,46]].map(([x,y])=>`<path d="M${x} 130 V${y+18} Q${x+7} ${y-6} ${x+14} ${y+18} V130z"/><circle cx="${x+7}" cy="${y+2}" r="3" fill="#e4ff7c"/>`).join('')}<rect x="132" y="96" width="118" height="34"/></g><path d="M170 130v-20a8 8 0 0 1 16 0v20M196 130v-20a8 8 0 0 1 16 0v20" fill="#06aeff" stroke="#111" stroke-width="1.5"/><rect y="130" width="400" height="30" fill="#06aeff"/><path d="M10 140h60M120 148h90M260 142h70" stroke="#fff" stroke-width="2" opacity=".7"/></svg>`};
+const scene=s=>/^\w+$/.test(s.img||'')?`<img class="pic" src="/_blob/${E(s.img)}" alt="${E(s.name)}">`:SCN[s.scene]?`<div class="pic">${SCN[s.scene]}</div>`:'';
+const maps=a=>a&&!/see the|exact address|reservation/i.test(a)?`<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a)}" target="_blank" rel="noopener">Open in Maps</a>`:'';
+function R(){
+ for(const k of ['title','where','when'])$('#'+k).textContent=S[k];
+ $('#meet').textContent='meet me in '+S.where.split('/')[0].trim().toLowerCase();
+ $('#start').value=S.start||'';
+ const d=S.start?Math.ceil((new Date(S.start+'T00:00')-new Date())/864e5):null;
+ $('#count').textContent=d==null?'?':d>0?d:d===0?'Today':'Done';
+ $('#countlbl').textContent=d==null?'set your start date':d>0?(d===1?'day to go':'days to go'):d===0?'it starts today':'hope it was amazing';
+ $('#crew').innerHTML=S.crew.length?S.crew.map((n,i)=>`<span class="chip">${E(n)}${del('crew',i)}</span>`).join(''):empty('Add everyone going');
+ $('#stayList').innerHTML=S.stays.length?S.stays.map((s,i)=>`<div class="card"><div class="hd ${['mint','pink','lime'][i%3]}">${E(s.name)}${del('stays',i)}</div>${scene(s)}<dl>${s.address?`<dt>Address</dt><dd>${E(s.address)}</dd>`:''}${s.checkin?`<dt>Check in</dt><dd>${E(s.checkin)}</dd>`:''}${s.checkout?`<dt>Check out</dt><dd>${E(s.checkout)}</dd>`:''}${s.note?`<dt>Notes</dt><dd>${E(s.note)}</dd>`:''}</dl><div class="links"><button class="go" data-guide="${E(s.scene)}">House guide + rules</button>${link(s.link,s.link&&/vrbo/i.test(s.link)?'Open VRBO listing':'Open Airbnb')}${maps(s.address)}<label class="add">${s.img?'Change photo':'Add a photo'}<input type="file" accept="image/*" data-photo="${i}" hidden></label></div></div>`).join(''):empty('No stays yet. Add your Airbnb below.');
+ $('#flightList').innerHTML=S.flights.length?S.flights.map((f,i)=>`<div class="card"><div class="hd blue"><span>${E(f.who)}</span><span style="display:flex;align-items:center;gap:4px"><svg class="i"><use href="#plane"/></svg>${del('flights',i)}</span></div><dl>${f.day?`<dt>Date</dt><dd>${E(f.day)}</dd>`:''}${f.flight?`<dt>Flight</dt><dd>${E(f.flight)}</dd>`:''}${f.dep?`<dt>Departs</dt><dd>${E(f.dep)}</dd>`:''}${f.arr?`<dt>Arrives</dt><dd>${E(f.arr)}</dd>`:''}${f.conf?`<dt>Conf #</dt><dd>${E(f.conf)}</dd>`:''}${f.seats?`<dt>Seats</dt><dd>${E(f.seats)}</dd>`:''}${/^\w+$/.test(f.doc||'')?`<dt>Pass</dt><dd><a href="/_blob/${E(f.doc)}" target="_blank" rel="noopener">Open boarding pass</a></dd>`:''}${link(f.link)?`<dt>Track</dt><dd>${link(f.link,'Track this trip')}</dd>`:''}</dl></div>`).join(''):empty('No travel yet. Add flights, trains and buses below.');
+ const days=[];S.days.forEach((x,i)=>{let g=days.find(z=>z.day===x.day);if(!g)days.push(g={day:x.day,items:[]});g.items.push([x,i])});
+ $('#dayList').innerHTML=days.length?days.map(g=>`<div class="day"><h3>${E(g.day)}</h3>${g.items.map(([x,i])=>`<div class="row"><b>${E(x.time)}</b><span>${E(x.what)}</span>${del('days',i)}</div>`).join('')}</div>`).join(''):empty('Nothing planned yet.');
+ for(const c of ['day','night','party']){const items=S.fits.map((f,i)=>[f,i]).filter(([f])=>f.cat===c);
+  $('#fit-'+c).innerHTML=items.length?items.map(([f,i])=>`<div class="fit">${/^[\w-]+$/.test(f.img||'')?`<img src="/_blob/${E(f.img)}" alt="${E(f.note||'Outfit')}" loading="lazy">`:`<div class="ph">${E(f.note||'Outfit idea')}</div>`}<p><b>${E(f.who)}</b>${f.img&&f.note?' · '+E(f.note):''}</p>${del('fits',i)}</div>`).join(''):empty('Add a look below');}
+ for(const k of ['places','pack','tasks'])$('#l-'+k).innerHTML=S[k].length?S[k].map((x,i)=>`<li class="${x.d?'done':''}"><label><input type="checkbox" data-tog="${k}:${i}" ${x.d?'checked':''}><span>${E(x.t)}${x.by?` <em class="tag ${x.by==='ai'?'ai':'host'}">${x.by==='ai'?'AI rec':'host rec'}</em>`:''}</span></label>${del(k,i)}</li>`).join(''):empty('Empty for now');
+ const cards=c=>`<div class="cards">${c.cards.map((g,i)=>`<div class="card"><div class="hd ${['pink','lime','mint','blue','coral','olive'][i%6]}">${E(g.h)}</div><ul class="g">${g.items.map(t=>`<li>${E(t)}</li>`).join('')}</ul></div>`).join('')}</div>`;
+ const cities=a=>(a||[]).map(c=>`<details class="city"><summary><h3>${E(c.city)}</h3><p class="src">${E(c.src)}</p></summary>${cards(c)}</details>`).join('');
+ window.__guide=k=>{const g=(S.guides||[]).find(x=>x.key===k);if(!g)return;$('#mbody').innerHTML=`<h3>${E(g.city)}</h3><p class="src">${E(g.src)}</p>${cards(g)}`;$('#modal').hidden=false;$('#mclose').focus()};
+ $('#prepList').innerHTML=cities(S.prep);$('#recs').innerHTML=/^https:\/\//.test(S.recs||'')?`<a href="${E(S.recs)}" target="_blank" rel="noopener">Open our Google Maps recs list</a>`:'';$('#moveList').innerHTML=cities(S.move);$('#lawList').innerHTML=cities(S.laws);$('#lookList').innerHTML=cities(S.looks);
+ $('#music').innerHTML=/^https:\/\//.test(S.playlist)?`<span class="stk lime">now playing</span><a href="${E(S.playlist)}" target="_blank" rel="noopener">Our spring break playlist</a>${del('playlist',0)}`:'<span class="empty">No playlist yet. Paste a link below.</span>';
+ $('#noteList').innerHTML=S.notes.length?S.notes.map((n,i)=>`<div class="note" style="background:${COLORS[i%5]};transform:rotate(${[-1.5,1,-.5,1.5][i%4]}deg)"><b>${E(n.who)}</b><p>${E(n.text)}</p><span style="position:absolute;top:4px;right:4px">${del('notes',i)}</span></div>`).join(''):empty('Drop ideas, songs and links here.');
+ $('#fitFile').style.display=assets?'':'none';
+}
+const doc=()=>{const j=JSON.stringify(S).replace(/</g,'\\u003c');return HEAD+SRC.replace(/(<script id="state" type="application\/json">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+j+b)+'<!-'+'-Z--></body></html>'};
+async function pub(){
+ if(!art){toast('Saving is not available in this view');return}
+ try{await art.publish(doc())}catch(e){const m=String(e&&(e.code||e.name||e.message)||e);
+  if(/conflict/i.test(m))return;
+  if(/not_writer|not_granted/i.test(m)){document.body.classList.add('ro');toast('View only. Ask the owner to invite you as an editor.');return}
+  toast('Could not save. Try again.')}
+}
+const save=()=>{R();clearTimeout(timer);timer=setTimeout(pub,700)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const[c,i]=b.dataset.del.split(':');
+ if(c==='playlist')S.playlist='';else S[c].splice(+i,1);save()});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-guide]');if(g){window.__guide(g.dataset.guide);return}if(e.target.id==='modal'||e.target.closest('#mclose'))$('#modal').hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').hidden=true});
+document.addEventListener('change',async e=>{const ph=e.target.closest('[data-photo]');if(ph){const file=ph.files[0];if(!file)return;if(!assets)return toast('Photo uploads need editor access');try{toast('Uploading...');S.stays[+ph.dataset.photo].img=(await assets.upload(file)).id;save()}catch(_){toast('Upload failed. Try a smaller photo.')}return}const t=e.target.closest('[data-tog]');if(!t)return;const[c,i]=t.dataset.tog.split(':');S[c][+i].d=t.checked;save()});
+document.addEventListener('submit',e=>{const f=e.target.closest('form[data-add]');if(!f)return;e.preventDefault();const c=f.dataset.add;
+ if(c==='start'){S.start=$('#start').value;return save()}
+ const v=Object.fromEntries([...new FormData(f)].map(([k,x])=>[k,String(x).trim()]));
+ if(c==='crew'){if(v.n)S.crew.push(v.n)}
+ else if(c==='playlist'){if(!/^https:\/\//.test(v.u))return toast('Paste a link that starts with https://');S.playlist=v.u}
+ else if(['places','pack','tasks'].includes(c)){if(v.t)S[c].push({t:v.t,d:false})}
+ else S[c].push(v);
+ f.reset();save()});
+$('#fitForm').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,v=new FormData(f),file=v.get('img');let img='';
+ if(file&&file.size){if(!assets)return toast('Photo uploads need editor access');
+  try{toast('Uploading...');img=(await assets.upload(file)).id}catch(_){return toast('Upload failed. Try a smaller photo.')}}
+ if(!img&&!String(v.get('note')).trim())return toast('Add a photo or a caption');
+ S.fits.push({cat:v.get('cat'),img,who:String(v.get('who')).trim(),note:String(v.get('note')).trim()});f.reset();save()});
+document.addEventListener('focusout',e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;const t=e.target.textContent.trim();if(t&&t!==S[k]){S[k]=t;save()}else R()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.k){e.preventDefault();e.target.blur()}});
+document.addEventListener('DOMContentLoaded',()=>{
+ const MA='<!-'+'-A-->',MZ='<!-'+'-Z-->',h=document.body.innerHTML,a=h.indexOf(MA),z=h.lastIndexOf(MZ);SRC=h.slice(a,z<0?undefined:z);
+ R();
+ let tries=0;
+ const hook=()=>{if(!(window.claude&&claude.use)){if(++tries<40)setTimeout(hook,250);return}
+  claude.use('artifact').then(x=>{art=x;if(x){document.body.classList.remove('ro');for(const k of ['title','where','when'])$('#'+k).contentEditable='true'}}).catch(()=>{});
+  claude.use('assets').then(x=>{assets=x;R()}).catch(()=>{});
+ };
+ hook();
+});
+}
+</script>
+<!--Z--></body></html>
